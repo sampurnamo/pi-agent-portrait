@@ -293,6 +293,9 @@ export function createWidgetFactory(deps: WidgetDeps) {
 
         if (width < config.hideBelow) return [];
 
+        // Compact: the info rows alone, without the portrait or her mood board (/portrait compact toggles it).
+        if (config.compact) return buildInfoLines(width, 0, deps.getCtxRef(), deps.pi, theme, config, deps.getSpace?.() ?? null, 0);
+
         const frame = animator.getRenderedFrame();
         if (!frame) {
           log(`render: no frame`);

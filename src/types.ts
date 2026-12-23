@@ -40,6 +40,8 @@ export interface Config {
   size: number;
   readingSpeed: number;
   hideBelow: number;
+  /** Hide the portrait and her mood board, keeping the info rows (public spaces, small screens). /portrait compact toggles it. */
+  compact: boolean;
   holdDuration: { hi: number; success: number; failure: number; interrupted: number; error: number; heard: number };
   /** Idle time before the portrait falls asleep, in ms; 0 never sleeps. */
   sleepAfterMs: number;

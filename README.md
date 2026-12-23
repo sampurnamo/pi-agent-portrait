@@ -213,6 +213,8 @@ Only include what you want to change:
 
 See `config.json` in the extension root for all defaults.
 
+In a session, `/portrait compact` hides the portrait and her mood board, keeping the info rows; `/portrait compact off` brings them back. The switch is kept in the project's `.pi/extensions/pi-emote/config.json`.
+
 ### Theme
 
 Customize the widget colors. All fields are optional — omitted fields use the defaults below:

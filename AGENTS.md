@@ -23,6 +23,7 @@ pi-emote uses layered configuration with deep merge. Higher-priority layers over
   "size": 8,
   "readingSpeed": 1000,
   "hideBelow": 80,
+  "compact": false,
   "holdDuration": {
     "hi": 2000,
     "success": 1200,
@@ -49,6 +50,7 @@ pi-emote uses layered configuration with deep merge. Higher-priority layers over
 - **size** — Avatar width in terminal cells.
 - **readingSpeed** — Words per second used to pace talk animation duration.
 - **hideBelow** — Hide widget when terminal is narrower than this (columns).
+- **compact** — Hide the portrait and her mood board, keeping only the info rows. `/portrait compact` toggles it (saved in the project config).
 - **holdDuration** — How long (ms) to display hi/success/failure before transitioning.
 - **blinkInterval** — Random range `[min, max]` (ms) between idle blinks and think swaps.
 - **talkTickMs** — Interval (ms) between mouth frame changes during talk.

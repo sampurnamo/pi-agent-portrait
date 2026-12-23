@@ -42,6 +42,7 @@ const DEFAULTS: Config = {
   size: 8,
   readingSpeed: 1000,
   hideBelow: 40,
+  compact: false,
   holdDuration: { hi: 2000, success: 700, failure: 1200, interrupted: 1500, error: 2000, heard: 700 },
   sleepAfterMs: 180000,
   blinkInterval: [3000, 6000],

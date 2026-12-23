@@ -5,7 +5,7 @@
   "author": "testy-cool, based on pi-emote by CGx",
   "license": "MIT",
   "scripts": {
-    "test": "node --test \"tests/*.test.ts\""
+    "test": "node --import ./tests/ts-register.mjs --test \"tests/*.test.ts\""
   },
   "repository": {
     "type": "git",

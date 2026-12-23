@@ -200,13 +200,43 @@ export default function (pi: ExtensionAPI) {
     }
   }
 
+  /** Save the compact switch in this project's config (the same file /portrait writes a set to) and apply it now. */
+  function setCompact(on: boolean, ctx: any): boolean {
+    const configPath = join(cwd, ".pi", "extensions", "pi-emote", "config.json");
+    let project: any = {};
+    try {
+      if (existsSync(configPath)) project = JSON.parse(readFileSync(configPath, "utf8"));
+    } catch {
+      ctx.ui.notify(`[pi-agent-portrait] ${configPath} is not valid JSON; not changing it.`, "error");
+      return false;
+    }
+    project.compact = on;
+    mkdirSync(dirname(configPath), { recursive: true });
+    writeFileSync(configPath, JSON.stringify(project, null, 2) + "\n");
+    config.compact = on;
+    animator.resetRenderCache();                     // the next frame draws the portrait again, or drops it
+    if (animator.currentState === "idle") animator.enterIdle();
+    return true;
+  }
+
   pi.registerCommand("portrait", {
-    description: "Switch the agent's portrait: /portrait <name>, or pick from a list",
+    description: "Switch the agent's portrait: /portrait <name>, pick from a list, or /portrait compact [on|off] to hide it",
     getArgumentCompletions: (prefix) =>
-      availableSets()
+      ["compact", ...availableSets()]
         .filter((n) => n.startsWith(prefix.trim()))
         .map((n) => ({ value: n, label: n })),
     handler: async (args, ctx) => {
+      const [word, mode] = args.trim().toLowerCase().split(/\s+/);
+      if (word === "compact") {
+        if (mode && mode !== "on" && mode !== "off") {
+          ctx.ui.notify("[pi-agent-portrait] usage: /portrait compact [on|off]", "error");
+          return;
+        }
+        const on = mode ? mode === "on" : !config.compact;
+        if (!setCompact(on, ctx)) return;
+        ctx.ui.notify(`[pi-agent-portrait] ${on ? "compact: portrait and mood board hidden" : "portrait shown"}`, "info");
+        return;
+      }
       const sets = availableSets();
       let name = args.trim();
       if (!name) {
